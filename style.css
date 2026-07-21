@@ -1,0 +1,243 @@
+/* 1. إعدادات الخطوط والألوان العامة للموقع (ثيم القيمنق الأسود والأحمر) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #050505; /* أسود خالص */
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* 2. تنسيق شريط التنقل العلوي (Navbar) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: rgba(10, 10, 10, 0.98); /* أسود داكن جداً */
+    border-bottom: 2px solid #ff4655; /* خط أحمر نيون سفلي */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ff4655; /* اسم المنصة بالأحمر */
+    text-shadow: 0 0 12px rgba(255, 70, 85, 0.6); /* توهج أحمر */
+}
+
+.navbar nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    align-items: center;
+}
+
+.navbar nav ul li a {
+    text-decoration: none;
+    color: #a3a3a3;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav ul li a:hover, .navbar nav ul li a.active {
+    color: #ff4655; /* تحول اللون للأحمر عند التمرير */
+}
+
+.admin-btn {
+    background: linear-gradient(45deg, #b91c1c, #ff4655); /* زر لوحة التحكم أحمر متدرج */
+    color: white !important;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(255, 70, 85, 0.3);
+}
+
+/* 3. تنسيق قسم الهيدر الرئيسي (Hero Section) */
+.hero {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* خلفية متدرجة تبدأ من الأحمر الداكن وتنتهي بالأسود */
+    background: radial-gradient(circle at center, #450a0a 0%, #050505 75%);
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 45px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.hero-content h1 span {
+    color: #ff4655;
+    text-shadow: 0 0 15px rgba(255, 70, 85, 0.5);
+}
+
+.hero-content p {
+    color: #d4d4d4;
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #b91c1c, #ff4655);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 70, 85, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 70, 85, 0.7);
+}
+
+/* 4. تنسيق قسم البطولات وشبكة الكارتات */
+.tournaments-section {
+    padding: 60px 8%;
+    background-color: #0a0a0a; /* أسود كربوني */
+}
+
+.section-title {
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.section-title span {
+    color: #ff4655;
+    text-shadow: 0 0 10px rgba(255, 70, 85, 0.3);
+}
+
+/* شبكة توزيع الكارتات */
+.tournaments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+/* ستايل الكارت الأحمر والأسود */
+.tournament-card {
+    background-color: #121212; /* رمادي غامق جداً متناسق مع الأسود */
+    border: 1px solid #262626;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* تأثير التوهج الأحمر النيون عند تمرير الماوس فوق الكارت */
+.tournament-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff4655;
+    box-shadow: 0 0 25px rgba(255, 70, 85, 0.3);
+}
+
+/* الجزء العلوي من الكارت للبوستر */
+.card-img-placeholder {
+    height: 180px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* باج حالة التسجيل باللون الأحمر القيمنق */
+.status-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-badge.open {
+    background-color: #ff4655;
+    color: white;
+    box-shadow: 0 0 8px rgba(255, 70, 85, 0.5);
+}
+
+/* محتوى الكارت السفلي */
+.card-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-content h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.card-info {
+    margin-bottom: 20px;
+}
+
+.card-info p {
+    font-size: 14px;
+    color: #a3a3a3;
+    margin-bottom: 8px;
+}
+
+.card-info p strong {
+    color: #ff4655; /* تمييز البيانات المهمة بالأحمر */
+}
+
+/* ستايل أزرار الكارت التفاعلية باللون الأحمر */
+.card-btn {
+    display: block;
+    text-align: center;
+    padding: 11px;
+    background-color: #ff4655;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.card-btn:hover {
+    background-color: #b91c1c;
+    box-shadow: 0 0 15px rgba(255, 70, 85, 0.4);
+}
+
+/* التدرجات الاحتياطية للألعاب في حال غياب البوستر */
+.pubg-bg { background: linear-gradient(135deg, #7f1d1d, #111827); }
+.fifa-bg { background: linear-gradient(135deg, #1e3a8a, #111827); }
+.valorant-bg { background: linear-gradient(135deg, #ff4655, #450a0a); }

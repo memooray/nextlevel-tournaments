@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | Next Level Esports</title>
+    <!-- ربط خط Cairo من جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- ربط ملف الستايل الخاص بالأدمن -->
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+
+    <div class="admin-container">
+        
+        <!-- الشريط الجانبي (Sidebar) -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                NEXT<span>LEVEL</span> <small>أدمن</small>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="#" class="active">الرئيسية (الإحصائيات)</a></li>
+                    <li><a href="#">إدارة البطولات</a></li>
+                    <li><a href="#">طلبات التسجيل</a></li>
+                    <li><a href="#">المستخدمين</a></li>
+                    <li><a href="#">الإعدادات</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="logout-btn">تسجيل الخروج</a>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي (Main Content) -->
+        <main class="main-content">
+            
+            <!-- أعلى لوحة التحكم (Header) -->
+            <header class="content-header">
+                <div class="welcome-text">
+                    <h2>أهلاً بك، كابتن مصطفى 👋</h2>
+                    <p>إليك نظرة عامة على نشاط المنصة اليوم.</p>
+                </div>
+                <div class="admin-profile">
+                    <div class="profile-info">
+                        <span>المشرف العام</span>
+                    </div>
+                    <div class="profile-avatar">A</div>
+                </div>
+            </header>
+
+            <!-- كارتات الإحصائيات السريعة (Stats) -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <h3>البطولات النشطة</h3>
+                    <p class="stat-number">3</p>
+                </div>
+                <div class="stat-card">
+                    <h3>الفرق المسجلة</h3>
+                    <p class="stat-number">48</p>
+                </div>
+                <div class="stat-card">
+                    <h3>إجمالي الجوائز</h3>
+                    <p class="stat-number">4.2M <span class="currency">د.ع</span></p>
+                </div>
+            </section>
+
+            <!-- قسم إدارة البيانات (الفرم والجداول) -->
+            <div class="dashboard-body">
+                
+                <!-- فورم إضافة بطولة جديدة -->
+                <div class="form-container">
+                    <h3>إضافة بطولة جديدة</h3>
+                    <form action="#" method="POST" class="admin-form">
+                        <div class="form-group">
+                            <label for="t-name">اسم البطولة</label>
+                            <input type="text" id="t-name" placeholder="مثال: بطولة ببجي الرمضانية" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="t-game">اللعبة</label>
+                            <select id="t-game">
+                                <option value="pubg">PUBG Mobile</option>
+                                <option value="fifa">EA Sports FC</option>
+                                <option value="valorant">Valorant</option>
+                                <option value="cod">Call of Duty</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="t-prize">قيمة الجائزة (دينار عراقي)</label>
+                            <input type="text" id="t-prize" placeholder="مثال: 1,000,000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="t-date">تاريخ الانطلاق</label>
+                            <input type="date" id="t-date" required>
+                        </div>
+                        <button type="submit" class="submit-btn">نشر البطولة فوراً</button>
+                    </form>
+                </div>
+
+                <!-- جدول طلبات التسجيل الأخيرة -->
+                <div class="table-container">
+                    <h3>آخر الفرق المسجلة (تحتاج موافقة)</h3>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>اسم الفريق</th>
+                                <th>اللعبة</th>
+                                <th>اسم القائد</th>
+                                <th>الحالة</th>
+                                <th>الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>عراق إيجلس (Iraq Eagles)</td>
+                                <td>ببجي موبايل</td>
+                                <td>أحمد علي</td>
+                                <td><span class="badge badge-pending">قيد الانتظار</span></td>
+                                <td>
+                                    <button class="action-btn accept">موافقة</button>
+                                    <button class="action-btn reject">رفض</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>وحوش السايبير</td>
+                                <td>فالورانت</td>
+                                <td>سيف الدين</td>
+                                <td><span class="badge badge-pending">قيد الانتظار</span></td>
+                                <td>
+                                    <button class="action-btn accept">موافقة</button>
+                                    <button class="action-btn reject">رفض</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>الحرس الملكي</td>
+                                <td>إي أيه سبورتس</td>
+                                <td>محمد جاسم</td>
+                                <td><span class="badge badge-approved">تم القبول</span></td>
+                                <td>
+                                    <button class="action-btn delete">حذف</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

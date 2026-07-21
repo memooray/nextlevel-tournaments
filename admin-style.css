@@ -1,0 +1,330 @@
+/* تصفير الإعدادات واختيار خط Cairo */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: #090a0f; /* أسود عميق جداً */
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* هيكل لوحة التحكم (تقسيم الشاشة) */
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- تصميم الشريط الجانبي (Sidebar) --- */
+.sidebar {
+    width: 260px;
+    background-color: #11131e;
+    border-left: 2px solid #1e2235;
+    display: flex;
+    flex-content: space-between;
+    flex-direction: column;
+    padding: 30px 20px;
+}
+
+.sidebar-logo {
+    font-size: 22px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.sidebar-logo span {
+    color: #8b5cf6; /* البنفسجي النيون الخاص بـ Next Level */
+    text-shadow: 0 0 10px #8b5cf6;
+}
+
+.sidebar-logo small {
+    font-size: 12px;
+    background-color: #06b6d4;
+    color: #090a0f;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 5px;
+    font-weight: 700;
+}
+
+.sidebar-menu ul {
+    list-style: none;
+}
+
+.sidebar-menu ul li {
+    margin-bottom: 15px;
+}
+
+.sidebar-menu ul li a {
+    display: block;
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.sidebar-menu ul li a:hover, .sidebar-menu ul li a.active {
+    background-color: #1e2235;
+    color: #06b6d4; /* أزرق نيون */
+    border-right: 4px solid #06b6d4;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+}
+
+.logout-btn {
+    display: block;
+    text-align: center;
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* --- تصميم المحتوى الرئيسي --- */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    background-color: #090a0f;
+}
+
+/* الهيدر العلوي */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #1e2235;
+    padding-bottom: 20px;
+}
+
+.welcome-text h2 {
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.welcome-text p {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-info span {
+    font-size: 14px;
+    color: #06b6d4;
+    font-weight: 700;
+}
+
+.profile-avatar {
+    width: 45px;
+    height: 45px;
+    background-color: #8b5cf6;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 900;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+/* كارتات الإحصائيات */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background-color: #11131e;
+    border: 1px solid #1e2235;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.stat-card h3 {
+    font-size: 16px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.stat-card:nth-child(1) .stat-number { color: #8b5cf6; }
+.stat-card:nth-child(2) .stat-number { color: #06b6d4; }
+.stat-card:nth-child(3) .stat-number { color: #10b981; }
+
+.currency {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* جسم لوحة التحكم السفلي (الفورم والجدول) */
+.dashboard-body {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+
+@media (max-width: 1024px) {
+    .dashboard-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* تصميم حاويات الأقسام */
+.form-container, .table-container {
+    background-color: #11131e;
+    border: 1px solid #1e2235;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.form-container h3, .table-container h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #ffffff;
+    border-right: 4px solid #8b5cf6;
+    padding-right: 10px;
+}
+
+/* تصميم حقول الإدخال بالفورم */
+.admin-form .form-group {
+    margin-bottom: 20px;
+}
+
+.admin-form label {
+    display: block;
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.admin-form input, .admin-form select {
+    width: 100%;
+    padding: 12px;
+    background-color: #1e2235;
+    border: 1px solid #2d334d;
+    border-radius: 6px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.admin-form input:focus, .admin-form select:focus {
+    border-color: #06b6d4;
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #8b5cf6, #06b6d4);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+}
+
+/* تصميم الجدول */
+.table-container {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+.admin-table th, .admin-table td {
+    padding: 15px;
+    border-bottom: 1px solid #1e2235;
+    font-size: 14px;
+}
+
+.admin-table th {
+    color: #64748b;
+    font-weight: 700;
+}
+
+.admin-table td {
+    color: #e2e8f0;
+}
+
+/* باجات الحالة */
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge-pending {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.badge-approved {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+/* أزرار التحكم بالجدول */
+.action-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 5px;
+    transition: 0.2s;
+}
+
+.action-btn.accept { background-color: #10b981; color: white; }
+.action-btn.reject { background-color: #ef4444; color: white; }
+.action-btn.delete { background-color: #334155; color: #cbd5e1; }
+
+.action-btn:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+}
